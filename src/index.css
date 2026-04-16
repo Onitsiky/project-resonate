@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #0a0e14;
+  --bg-surface: #0f1520;
+  --bg-panel: #141d2b;
+  --bg-elevated: #1a2436;
+  --bg-border: #1e2d42;
+  --bg-hover: #1f2e45;
+  --accent-red: #f85149;
+  --accent-amber: #d29922;
+  --accent-green: #3fb950;
+  --accent-blue: #58a6ff;
+  --accent-cyan: #79c0ff;
+  --accent-purple: #bc8cff;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #4d5566;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-base);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--bg-border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #2a3d5a; }
+
+.font-mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.15} }
+@keyframes beam-out { 0%{transform:scale(1);opacity:0.8} 100%{transform:scale(2.2);opacity:0} }
+@keyframes pulse-card {
+  0%,100%{box-shadow:0 0 0 0 rgba(248,81,73,0.4)}
+  50%{box-shadow:0 0 0 6px rgba(248,81,73,0)}
+}
+@keyframes slide-in { from{transform:translateX(24px);opacity:0} to{transform:translateX(0);opacity:1} }
+@keyframes fade-in { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+@keyframes scan-line { 0%{top:0%} 100%{top:100%} }
+@keyframes shimmer { 0%{opacity:0.4} 50%{opacity:1} 100%{opacity:0.4} }
+
+.animate-blink { animation: blink 1.2s infinite; }
+.animate-beam { animation: beam-out 1.8s infinite; }
+.animate-beam-2 { animation: beam-out 1.8s 0.6s infinite; }
+.animate-beam-3 { animation: beam-out 1.8s 1.2s infinite; }
+.animate-pulse-card { animation: pulse-card 1.6s infinite; }
+.animate-slide-in { animation: slide-in 0.25s ease; }
+.animate-fade-in { animation: fade-in 0.2s ease; }
+.animate-scan { animation: scan-line 3s linear infinite; }
+.animate-shimmer { animation: shimmer 2s ease-in-out infinite; }
